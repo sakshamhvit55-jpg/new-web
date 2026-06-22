@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Ethnic Wear — Kurtas, Salwar Suits, Lehengas | Abha Lifestyle</title>
+<meta name="description" content="Shop premium Indian ethnic wear for Men, Women & Kids. Kurtas, salwar suits, lehengas — all at ₹999. Free shipping. Abha Lifestyle, Mayur Vihar, New Delhi.">
+<meta name="keywords" content="shop Indian ethnic wear, buy kurta online Delhi, salwar suit ₹999, lehenga online, kids ethnic wear, Abha Lifestyle shop">
+<meta property="og:title" content="Shop Ethnic Wear — Abha Lifestyle">
+<meta property="og:description" content="Premium Indian ethnic wear at ₹999. Men, Women & Kids collections. Free shipping.">
+<meta property="og:image" content="images/women-navy.jpg">
+<link rel="canonical" href="shop.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.filter-mob-btn{display:none;align-items:center;gap:8px;padding:11px 18px;border:1.5px solid var(--g200);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:inherit;background:none;margin-bottom:16px}
+.filter-mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:250;opacity:0;visibility:hidden;transition:.26s}
+.filter-mob-overlay.open{opacity:1;visibility:visible}
+.filter-panel.mob-open{transform:translateX(0)!important}
+@media(max-width:1024px){
+  .filter-mob-btn{display:flex}
+  .filter-panel{position:fixed;top:0;left:-300px;width:280px;height:100vh;overflow-y:auto;z-index:260;transition:left .3s ease;border:none;border-right:1px solid var(--g200)}
+  .filter-panel.mob-open{left:0}
+}
+.active-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.af-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1.5px solid var(--black);font-size:11px;font-weight:600;letter-spacing:.5px;cursor:pointer}
+.af-tag:hover{background:var(--black);color:var(--white)}
+.no-results{text-align:center;padding:80px 20px;grid-column:1/-1}
+.prod-count{font-size:12px;color:var(--g500)}
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="pl-logo">Abha Lifestyle</div><div class="pl-bar"><div class="pl-fill"></div></div></div>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="mq-track"><div class="mq-inner">
+    <span class="mq-item"><b>ALL PRODUCTS</b> At &#8377;999</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>FREE SHIPPING</b> Every Order</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>PREMIUM</b> Indian Ethnic Wear</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>EST. 2011</b> Mayur Vihar, New Delhi</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>ALL PRODUCTS</b> At &#8377;999</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>FREE SHIPPING</b> Every Order</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>PREMIUM</b> Indian Ethnic Wear</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>EST. 2011</b> Mayur Vihar, New Delhi</span><span class="mq-dot"></span>
+  </div></div>
+</div>
+
+<!-- HEADER -->
+<header id="site-header">
+  <a href="index.html" class="h-logo">Abha Lifestyle<small>Est. 2011 &nbsp;&middot;&nbsp; New Delhi</small></a>
+  <nav class="h-nav">
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="collections.html">Collections</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Journal</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="h-right">
+    <div class="h-search-box">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search products...">
+    </div>
+    <button class="h-cart-btn" onclick="openCartDrawer()"><span>Bag</span><span class="cart-badge">0</span></button>
+    <div class="h-ham" onclick="openNav()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mob-nav" id="mob-nav">
+  <div class="mob-nav-head"><a href="index.html" class="h-logo">Abha Lifestyle</a><span class="mob-close" onclick="closeNav()">&#215;</span></div>
+  <div class="mob-links">
+    <a href="index.html" class="mob-link">Home</a><a href="shop.html" class="mob-link">Shop</a><a href="collections.html" class="mob-link">Collections</a><a href="about.html" class="mob-link">About</a><a href="blog.html" class="mob-link">Journal</a><a href="contact.html" class="mob-link">Contact</a>
+  </div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cd-head"><div><h3>Your Bag</h3><div class="cd-head-cnt" id="cart-drawer-count">0 items</div></div><span class="cd-x" onclick="closeCartDrawer()">&#215;</span></div>
+  <div class="cd-body" id="cart-drawer-body"></div>
+  <div class="cd-foot">
+    <div class="cd-total"><span>Subtotal</span><strong id="cart-drawer-total">&#8377;0</strong></div>
+    <div class="cd-note">Shipping &amp; taxes calculated at checkout</div>
+    <button class="btn-checkout" onclick="window.location='checkout.html'">Proceed to Checkout</button>
+    <button class="btn-cont" onclick="closeCartDrawer()">Continue Shopping</button>
+  </div>
+</div>
+<div class="toast-stack" id="toast-stack"></div>
+<button class="btt" id="btt">&#8679;</button>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="ph-tag">Abha Lifestyle Collection</span>
+  <h1 class="ph-h">Shop <em>All</em></h1>
+  <p class="ph-sub">Premium ethnic wear for Men, Women &amp; Kids. Every piece at &#8377;999.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a><span class="bc-sep">/</span><span>Shop</span></div>
+</div>
+
+<div class="sec" style="padding-top:40px">
+  <div class="container">
+
+    <!-- CATEGORY TABS -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px" id="section-tabs">
+      <button class="btn btn-black btn-sm" data-sec="all" onclick="filterSection('all')">All</button>
+      <button class="btn btn-outline btn-sm" data-sec="men" onclick="filterSection('men')">Men</button>
+      <button class="btn btn-outline btn-sm" data-sec="women" onclick="filterSection('women')">Women</button>
+      <button class="btn btn-outline btn-sm" data-sec="kids" onclick="filterSection('kids')">Kids</button>
+      <button class="btn btn-outline btn-sm" data-sec="new" onclick="filterSection('new')">New Arrivals</button>
+    </div>
+
+    <div class="shop-layout">
+      <!-- FILTER PANEL -->
+      <aside>
+        <button class="filter-mob-btn" onclick="document.getElementById('filter-panel').classList.add('mob-open');document.getElementById('filter-mob-ov').classList.add('open')">&#9776; Filters</button>
+        <div class="filter-panel" id="filter-panel">
+          <div class="fp-title">Filters</div>
+
+          <div class="fp-section">
+            <div class="fp-section-title">Category</div>
+            <label class="fp-check"><input type="checkbox" value="Kurta" onchange="applyFilters()"> Kurta</label>
+            <label class="fp-check"><input type="checkbox" value="Formal Wear" onchange="applyFilters()"> Formal Wear</label>
+            <label class="fp-check"><input type="checkbox" value="Salwar Suit" onchange="applyFilters()"> Salwar Suit</label>
+            <label class="fp-check"><input type="checkbox" value="Printed Suit" onchange="applyFilters()"> Printed Suit</label>
+            <label class="fp-check"><input type="checkbox" value="Embroidered Suit" onchange="applyFilters()"> Embroidered Suit</label>
+            <label class="fp-check"><input type="checkbox" value="Girls' Wear" onchange="applyFilters()"> Girls' Wear</label>
+            <label class="fp-check"><input type="checkbox" value="Boys' Wear" onchange="applyFilters()"> Boys' Wear</label>
+          </div>
+
+          <div class="fp-section">
+            <div class="fp-section-title">Collection</div>
+            <label class="fp-check"><input type="checkbox" value="new" id="flt-new" onchange="applyFilters()"> New Arrivals</label>
+            <label class="fp-check"><input type="checkbox" value="hot" id="flt-hot" onchange="applyFilters()"> Best Sellers</label>
+          </div>
+
+          <div class="fp-section">
+            <div class="fp-section-title">Size</div>
+            <label class="fp-check"><input type="checkbox" value="S" onchange="applyFilters()"> S</label>
+            <label class="fp-check"><input type="checkbox" value="M" onchange="applyFilters()"> M</label>
+            <label class="fp-check"><input type="checkbox" value="L" onchange="applyFilters()"> L</label>
+            <label class="fp-check"><input type="checkbox" value="XL" onchange="applyFilters()"> XL</label>
+            <label class="fp-check"><input type="checkbox" value="4Y" onchange="applyFilters()"> 4Y &ndash; 12Y</label>
+          </div>
+
+          <button class="fp-clear" onclick="clearFilters()">Clear All Filters</button>
+        </div>
+        <div class="filter-mob-overlay" id="filter-mob-ov" onclick="document.getElementById('filter-panel').classList.remove('mob-open');this.classList.remove('open')"></div>
+      </aside>
+
+      <!-- PRODUCT GRID -->
+      <div>
+        <div class="sort-row">
+          <span class="prod-count" id="prod-count">Showing all products</span>
+          <select class="sort-sel" id="sort-sel" onchange="applyFilters()">
+            <option value="">Sort: Featured</option>
+            <option value="name-asc">Name: A &ndash; Z</option>
+            <option value="name-desc">Name: Z &ndash; A</option>
+            <option value="rating">Top Rated</option>
+            <option value="reviews">Most Reviewed</option>
+          </select>
+        </div>
+        <div class="active-filters" id="active-filters"></div>
+        <div class="pgrid pgrid-3" id="shop-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="nl-wrap sec-gray">
+  <span class="nl-eyebrow">Stay Updated</span>
+  <h2 class="nl-h">New Arrivals in <em>Your Inbox</em></h2>
+  <form class="nl-form" onsubmit="return false">
+    <input type="email" placeholder="Enter your email address">
+    <button class="nl-btn" type="submit">Subscribe</button>
+  </form>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div><div class="ft-logo">Abha Lifestyle</div><div class="ft-sub">Est. 2011 &middot; New Delhi</div><p class="ft-desc">Premium Indian ethnic fashion for the modern family.</p></div>
+    <div><div class="ft-col-title">Shop</div><a href="shop.html?section=men" class="ft-link">Men</a><a href="shop.html?section=women" class="ft-link">Women</a><a href="shop.html?section=kids" class="ft-link">Kids</a><a href="shop.html?section=new" class="ft-link">New Arrivals</a></div>
+    <div><div class="ft-col-title">Info</div><a href="about.html" class="ft-link">About</a><a href="blog.html" class="ft-link">Journal</a><a href="contact.html" class="ft-link">Contact</a></div>
+    <div><div class="ft-col-title">Visit</div><p style="font-size:13px;color:rgba(255,255,255,.33);line-height:1.9;margin-bottom:14px">A-1290, GD Colony<br>Mayur Vihar Phase III, New Delhi</p><a href="tel:+919811143255" class="ft-link">+91 98111 43255</a></div>
+  </div>
+  <div class="footer-bottom"><div class="ft-copy">&copy; 2024 Abha Lifestyle</div><div class="ft-pay"><span class="pay-tag">UPI</span><span class="pay-tag">Cash</span><span class="pay-tag">Cards</span></div></div>
+</footer>
+
+<a href="https://wa.me/919217002598" target="_blank" style="position:fixed;bottom:26px;right:80px;z-index:100;width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4)">&#128172;</a>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+var currentSection = 'all';
+
+function filterSection(sec) {
+  currentSection = sec;
+  document.querySelectorAll('#section-tabs button').forEach(function(b){
+    var isActive = b.dataset.sec === sec;
+    b.className = 'btn btn-sm ' + (isActive ? 'btn-black' : 'btn-outline');
+  });
+  applyFilters();
+}
+
+function applyFilters() {
+  var cats = Array.from(document.querySelectorAll('.fp-section:first-of-type input:checked')).map(function(i){return i.value;});
+  var badges = Array.from(document.querySelectorAll('#flt-new:checked,#flt-hot:checked')).map(function(i){return i.value;});
+  var sizes = Array.from(document.querySelectorAll('.fp-section:nth-of-type(3) input:checked')).map(function(i){return i.value;});
+  var sort = document.getElementById('sort-sel').value;
+  var q = (document.getElementById('search-input').value || '').toLowerCase();
+
+  var list = PRODUCTS.filter(function(p) {
+    if (currentSection !== 'all' && currentSection !== 'new' && p.section !== currentSection) return false;
+    if (currentSection === 'new' && p.badge !== 'new') return false;
+    if (cats.length && cats.indexOf(p.cat) === -1) return false;
+    if (badges.length && badges.indexOf(p.badge) === -1) return false;
+    if (sizes.length && !sizes.some(function(s){ return p.sizes.indexOf(s) > -1; })) return false;
+    if (q && p.name.toLowerCase().indexOf(q) === -1 && p.cat.toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+
+  if (sort === 'name-asc') list.sort(function(a,b){return a.name.localeCompare(b.name);});
+  else if (sort === 'name-desc') list.sort(function(a,b){return b.name.localeCompare(a.name);});
+  else if (sort === 'rating') list.sort(function(a,b){return b.rating-a.rating;});
+  else if (sort === 'reviews') list.sort(function(a,b){return b.reviews-a.reviews;});
+
+  var grid = document.getElementById('shop-grid');
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="no-results"><div style="font-size:48px;opacity:.2;margin-bottom:16px">&#128715;</div><div style="font-family:\'Playfair Display\',serif;font-size:24px;font-weight:900;margin-bottom:8px">No products found</div><p style="color:#999">Try adjusting your filters or <a href="shop.html" style="color:#000;border-bottom:1px solid">view all products</a></p></div>';
+  } else {
+    grid.innerHTML = list.map(productCardHTML).join('');
+  }
+
+  document.getElementById('prod-count').textContent = list.length + ' product' + (list.length !== 1 ? 's' : '') + ' found';
+  initScrollAnim();
+  renderActiveFilters(cats, badges, sizes);
+}
+
+function renderActiveFilters(cats, badges, sizes) {
+  var all = cats.concat(badges).concat(sizes);
+  var af = document.getElementById('active-filters');
+  af.innerHTML = all.map(function(v){ return '<span class="af-tag">'+v+' &#215;</span>'; }).join('');
+}
+
+function clearFilters() {
+  document.querySelectorAll('.fp-section input[type=checkbox]').forEach(function(i){i.checked=false;});
+  document.getElementById('sort-sel').value = '';
+  document.getElementById('search-input').value = '';
+  filterSection(currentSection);
+}
+
+// Init from URL params
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var sec = params.get('section') || 'all';
+  var q = params.get('q') || '';
+  if (q) document.getElementById('search-input').value = q;
+  filterSection(sec);
+  if (sec !== 'all') {
+    document.querySelectorAll('#section-tabs button').forEach(function(b){
+      b.className = 'btn btn-sm ' + (b.dataset.sec === sec ? 'btn-black' : 'btn-outline');
+    });
+  }
+
+  document.getElementById('search-input').addEventListener('input', function(){ applyFilters(); });
+})();
+</script>
+</body>
+</html>

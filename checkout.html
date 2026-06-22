@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout — Abha Lifestyle | Confirm Your Order</title>
+<meta name="description" content="Complete your order from Abha Lifestyle. Fill in your delivery details and confirm via WhatsApp. Fast delivery across Delhi NCR and pan-India.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="preloader"><div class="pl-logo">Abha Lifestyle</div><div class="pl-bar"><div class="pl-fill"></div></div></div>
+
+<div class="marquee-bar"><div class="mq-track"><div class="mq-inner">
+  <span class="mq-item"><b>SECURE CHECKOUT</b> Your Order is Safe</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>FREE SHIPPING</b> On All Orders</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>WHATSAPP</b> Quick Order Confirmation</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>SECURE CHECKOUT</b> Your Order is Safe</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>FREE SHIPPING</b> On All Orders</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>WHATSAPP</b> Quick Order Confirmation</span><span class="mq-dot"></span>
+</div></div></div>
+
+<header id="site-header" style="border-bottom:1.5px solid var(--g200)">
+  <a href="index.html" class="h-logo">Abha Lifestyle<small>Est. 2011 &middot; New Delhi</small></a>
+  <nav class="h-nav">
+    <a href="shop.html">Shop</a><a href="cart.html">Cart</a>
+  </nav>
+  <div class="h-right">
+    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--g500)">
+      <span style="color:var(--green)">&#128274;</span> Secure Checkout
+    </div>
+  </div>
+</header>
+
+<div class="toast-stack" id="toast-stack"></div>
+
+<div class="page-header" style="padding:48px 52px 40px">
+  <span class="ph-tag">Almost There</span>
+  <h1 class="ph-h" style="font-size:clamp(32px,4vw,56px)">Complete Your <em>Order</em></h1>
+  <div class="breadcrumb"><a href="index.html">Home</a><span class="bc-sep">/</span><a href="cart.html">Cart</a><span class="bc-sep">/</span><span>Checkout</span></div>
+</div>
+
+<!-- EMPTY STATE -->
+<div id="co-empty" style="display:none;text-align:center;padding:80px 20px">
+  <div style="font-size:56px;opacity:.15;margin-bottom:20px">&#128716;</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;margin-bottom:10px">Your bag is empty</h2>
+  <p style="color:var(--g500);margin-bottom:28px">Add some products before checking out.</p>
+  <a href="shop.html" class="btn btn-black btn-lg">Browse Products &#8594;</a>
+</div>
+
+<div class="checkout-layout container" id="co-layout">
+  <!-- FORM -->
+  <div>
+    <!-- DELIVERY INFO -->
+    <div class="checkout-step-title">Delivery Information</div>
+    <form id="co-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name *</label>
+          <input type="text" class="form-input" id="co-fname" placeholder="Your first name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name *</label>
+          <input type="text" class="form-input" id="co-lname" placeholder="Your last name" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number * <span style="font-size:10px;color:var(--g400)">(Order confirmation will be sent here)</span></label>
+        <input type="tel" class="form-input" id="co-phone" placeholder="+91 XXXXX XXXXX" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" id="co-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Address *</label>
+        <textarea class="form-textarea" id="co-addr" placeholder="House/Flat No., Street, Area..." style="min-height:90px" required></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">City *</label>
+          <input type="text" class="form-input" id="co-city" placeholder="New Delhi" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">PIN Code *</label>
+          <input type="text" class="form-input" id="co-pin" placeholder="110096" maxlength="6" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">State</label>
+        <select class="form-select" id="co-state">
+          <option value="Delhi">Delhi</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Haryana">Haryana</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div style="height:1px;background:var(--g200);margin:28px 0"></div>
+
+      <!-- SPECIAL NOTES -->
+      <div class="form-group">
+        <label class="form-label">Order Notes <span style="font-size:10px;color:var(--g400);font-weight:normal">(Optional)</span></label>
+        <textarea class="form-textarea" id="co-notes" placeholder="Special instructions for your order, gift message, etc." style="min-height:80px"></textarea>
+      </div>
+
+      <div style="height:1px;background:var(--g200);margin:28px 0"></div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="checkout-step-title">Payment Method</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+        <label style="display:flex;align-items:flex-start;gap:14px;padding:18px;border:1.5px solid var(--black);cursor:pointer;background:var(--g50)">
+          <input type="radio" name="payment" value="whatsapp" checked style="margin-top:2px">
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px">&#128172; WhatsApp Order (Recommended)</div>
+            <div style="font-size:13px;color:var(--g500)">Confirm your order via WhatsApp. Pay at delivery (COD) or via UPI/Bank Transfer.</div>
+          </div>
+        </label>
+        <label style="display:flex;align-items:flex-start;gap:14px;padding:18px;border:1.5px solid var(--g200);cursor:pointer">
+          <input type="radio" name="payment" value="store" style="margin-top:2px">
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px">&#127968; Pickup from Store</div>
+            <div style="font-size:13px;color:var(--g500)">Reserve online, pay &amp; collect from our store at GD Colony, Mayur Vihar Phase III.</div>
+          </div>
+        </label>
+      </div>
+
+      <button type="button" onclick="placeOrder()" class="btn btn-black btn-block btn-lg">Place Order &#8594;</button>
+    </form>
+  </div>
+
+  <!-- ORDER SUMMARY -->
+  <div class="order-summary" style="position:sticky;top:88px">
+    <div class="os-title">Your Order</div>
+    <div id="co-items"></div>
+    <div style="height:1px;background:var(--g200);margin:16px 0"></div>
+    <div class="os-row"><span>Subtotal</span><span id="co-subtotal">&#8377;0</span></div>
+    <div class="os-row"><span>Shipping</span><span style="color:var(--green);font-weight:600">FREE</span></div>
+    <div class="os-row"><span>Tax</span><span>Included</span></div>
+    <div class="os-total"><span>Total</span><span id="co-total">&#8377;0</span></div>
+
+    <div style="margin-top:16px;padding:14px;background:rgba(37,211,102,.06);border:1px solid rgba(37,211,102,.2);font-size:12px;color:var(--g500);line-height:1.8">
+      <strong style="color:var(--green)">&#10003; Secure &amp; Simple</strong><br>
+      Your order details will be sent to WhatsApp for quick confirmation. No payment required until delivery.
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS STATE -->
+<div id="co-success" style="display:none;text-align:center;padding:80px 40px;max-width:600px;margin:0 auto">
+  <div style="font-size:64px;margin-bottom:20px">&#10003;</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:900;margin-bottom:12px">Order Placed!</h2>
+  <p style="color:var(--g500);font-size:15px;line-height:1.9;margin-bottom:32px">Your order has been forwarded to our WhatsApp. Our team will confirm it within minutes. Thank you for choosing Abha Lifestyle!</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+    <a href="shop.html" class="btn btn-black btn-lg">Continue Shopping</a>
+    <a href="index.html" class="btn btn-outline btn-lg">Back to Home</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="ft-logo">Abha Lifestyle</div><div class="ft-sub">Est. 2011 &middot; New Delhi</div><p class="ft-desc">Premium Indian ethnic fashion.</p></div>
+    <div><div class="ft-col-title">Need Help?</div><a href="tel:+919811143255" class="ft-link">Call: +91 98111 43255</a><a href="https://wa.me/919217002598" class="ft-link" style="color:rgba(37,211,102,.5)">WhatsApp: +91 92170 02598</a></div>
+    <div><div class="ft-col-title">Policies</div><a href="contact.html" class="ft-link">7-Day Exchange</a><a href="contact.html" class="ft-link">Free Shipping</a><a href="contact.html" class="ft-link">FAQ</a></div>
+    <div><div class="ft-col-title">Visit</div><p style="font-size:13px;color:rgba(255,255,255,.33);line-height:1.9">A-1290, GD Colony<br>Mayur Vihar Phase III, New Delhi</p></div>
+  </div>
+  <div class="footer-bottom"><div class="ft-copy">&copy; 2024 Abha Lifestyle</div></div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+function renderCheckout() {
+  CART.load();
+  if (!CART.items.length) {
+    document.getElementById('co-empty').style.display = 'block';
+    document.getElementById('co-layout').style.display = 'none';
+    return;
+  }
+  document.getElementById('co-items').innerHTML = CART.items.map(function(item) {
+    return '<div style="display:flex;gap:12px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--g100)">' +
+      '<div style="width:52px;height:66px;background:var(--g100);flex-shrink:0;overflow:hidden"><img loading="lazy" src="'+item.img+'" style="width:100%;height:100%;object-fit:cover"></div>' +
+      '<div style="flex:1"><div style="font-size:13px;font-weight:700">'+item.name+'</div><div style="font-size:11px;color:var(--g400)">Size: '+item.size+' &middot; Qty: '+item.qty+'</div></div>' +
+      '<div style="font-family:\'Playfair Display\',serif;font-weight:900;font-size:16px">&#8377;'+(item.price*item.qty).toLocaleString('en-IN')+'</div>' +
+    '</div>';
+  }).join('');
+  var t = CART.total();
+  document.getElementById('co-subtotal').innerHTML = '&#8377;' + t.toLocaleString('en-IN');
+  document.getElementById('co-total').innerHTML = '&#8377;' + t.toLocaleString('en-IN');
+}
+
+function placeOrder() {
+  var f = document.getElementById('co-fname').value.trim();
+  var l = document.getElementById('co-lname').value.trim();
+  var phone = document.getElementById('co-phone').value.trim();
+  var addr = document.getElementById('co-addr').value.trim();
+  var city = document.getElementById('co-city').value.trim();
+  var pin = document.getElementById('co-pin').value.trim();
+  var notes = document.getElementById('co-notes').value.trim();
+
+  if (!f || !phone || !addr || !city || !pin) {
+    showToast('Please fill all required fields', '&#9888;');
+    return;
+  }
+  if (pin.length !== 6 || isNaN(pin)) {
+    showToast('Please enter a valid 6-digit PIN code', '&#9888;');
+    return;
+  }
+
+  CART.load();
+  var items = CART.items.map(function(i){ return '• ' + i.name + ' (Size: ' + i.size + ', Qty: ' + i.qty + ') — ₹' + (i.price * i.qty); }).join('\n');
+  var total = CART.total();
+  var method = document.querySelector('input[name=payment]:checked').value;
+
+  var msg = 'Hi Abha Lifestyle! I would like to place an order:\n\n' +
+    '*Customer Details:*\nName: ' + f + ' ' + l + '\nPhone: ' + phone + '\n' +
+    'Address: ' + addr + ', ' + city + ' — ' + pin + '\n\n' +
+    '*Order Items:*\n' + items + '\n\n' +
+    '*Order Total: ₹' + total.toLocaleString('en-IN') + '*\n' +
+    'Payment: ' + (method === 'whatsapp' ? 'COD / UPI' : 'Store Pickup') +
+    (notes ? '\n\nNotes: ' + notes : '');
+
+  window.open('https://wa.me/919217002598?text=' + encodeURIComponent(msg), '_blank');
+
+  CART.clear();
+  document.getElementById('co-layout').style.display = 'none';
+  document.getElementById('co-success').style.display = 'block';
+  document.getElementById('co-success').scrollIntoView({ behavior: 'smooth' });
+}
+
+renderCheckout();
+</script>
+</body>
+</html>

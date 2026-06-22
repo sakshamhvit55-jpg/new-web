@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Bag — Abha Lifestyle | Indian Ethnic Wear</title>
+<meta name="description" content="Review your selected Indian ethnic wear from Abha Lifestyle. All products at ₹999. Confirm your order via WhatsApp for fast delivery.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="preloader"><div class="pl-logo">Abha Lifestyle</div><div class="pl-bar"><div class="pl-fill"></div></div></div>
+
+<div class="marquee-bar"><div class="mq-track"><div class="mq-inner">
+  <span class="mq-item"><b>FREE SHIPPING</b> On All Orders</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>ALL PRODUCTS</b> At &#8377;999</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>7 DAY</b> Easy Exchange</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>FREE SHIPPING</b> On All Orders</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>ALL PRODUCTS</b> At &#8377;999</span><span class="mq-dot"></span>
+  <span class="mq-item"><b>7 DAY</b> Easy Exchange</span><span class="mq-dot"></span>
+</div></div></div>
+
+<header id="site-header">
+  <a href="index.html" class="h-logo">Abha Lifestyle<small>Est. 2011 &middot; New Delhi</small></a>
+  <nav class="h-nav">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="collections.html">Collections</a><a href="about.html">About</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="h-right">
+    <button class="h-cart-btn" onclick="openCartDrawer()"><span>Bag</span><span class="cart-badge">0</span></button>
+    <div class="h-ham" onclick="openNav()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+<div class="mob-nav" id="mob-nav">
+  <div class="mob-nav-head"><a href="index.html" class="h-logo">Abha Lifestyle</a><span class="mob-close" onclick="closeNav()">&#215;</span></div>
+  <div class="mob-links"><a href="index.html" class="mob-link">Home</a><a href="shop.html" class="mob-link">Shop</a><a href="contact.html" class="mob-link">Contact</a></div>
+</div>
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cd-head"><div><h3>Your Bag</h3><div class="cd-head-cnt" id="cart-drawer-count">0 items</div></div><span class="cd-x" onclick="closeCartDrawer()">&#215;</span></div>
+  <div class="cd-body" id="cart-drawer-body"></div>
+  <div class="cd-foot">
+    <div class="cd-total"><span>Subtotal</span><strong id="cart-drawer-total">&#8377;0</strong></div>
+    <button class="btn-checkout" onclick="window.location='checkout.html'">Proceed to Checkout</button>
+    <button class="btn-cont" onclick="closeCartDrawer()">Continue Shopping</button>
+  </div>
+</div>
+<div class="toast-stack" id="toast-stack"></div>
+<button class="btt" id="btt">&#8679;</button>
+
+<div class="page-header">
+  <span class="ph-tag">Your Selection</span>
+  <h1 class="ph-h">Your <em>Bag</em></h1>
+  <div class="breadcrumb"><a href="index.html">Home</a><span class="bc-sep">/</span><span>Cart</span></div>
+</div>
+
+<div class="cart-layout container">
+  <!-- CART ITEMS -->
+  <div id="cart-main">
+    <div id="cart-empty" style="display:none;text-align:center;padding:80px 20px">
+      <div style="font-size:56px;opacity:.15;margin-bottom:20px">&#128716;</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;margin-bottom:10px">Your bag is empty</h2>
+      <p style="color:var(--g500);margin-bottom:28px">Looks like you haven't added anything yet. Let's change that.</p>
+      <a href="shop.html" class="btn btn-black btn-lg">Discover Our Collection &#8594;</a>
+    </div>
+
+    <div id="cart-table-wrap">
+      <table class="cart-table" style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr>
+            <th style="width:60%">Product</th>
+            <th>Size</th>
+            <th>Quantity</th>
+            <th style="text-align:right">Price</th>
+          </tr>
+        </thead>
+        <tbody id="cart-tbody"></tbody>
+      </table>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap;gap:12px">
+        <a href="shop.html" class="btn btn-outline">&#8592; Continue Shopping</a>
+        <button class="btn btn-outline" onclick="if(confirm('Clear your entire bag?'))CART.clear()&&renderCartPage()">Clear Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER SUMMARY -->
+  <div id="cart-summary" class="order-summary">
+    <div class="os-title">Order Summary</div>
+    <div class="os-row"><span>Subtotal</span><span id="cart-subtotal">&#8377;0</span></div>
+    <div class="os-row"><span>Shipping</span><span style="color:var(--green);font-weight:600">FREE</span></div>
+    <div class="os-row"><span>Tax</span><span>Included</span></div>
+    <div class="os-total"><span>Total</span><span id="cart-total">&#8377;0</span></div>
+
+    <div style="margin-bottom:16px">
+      <label class="form-label" style="font-size:10px">Coupon Code</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" class="form-input" placeholder="Enter code" id="coupon-input" style="flex:1;padding:11px 14px;font-size:13px">
+        <button class="btn btn-outline btn-sm" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="coupon-msg" style="font-size:11px;margin-top:5px"></div>
+    </div>
+
+    <a href="checkout.html" class="btn btn-black btn-block btn-lg" id="cart-checkout-btn">Proceed to Checkout &#8594;</a>
+    <a href="https://wa.me/919217002598" target="_blank" class="btn btn-block" style="margin-top:10px;background:#25d366;color:#fff;border:2px solid #25d366;border-radius:100px;padding:14px 32px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:9px" id="cart-wa-btn">&#128172; Order on WhatsApp</a>
+
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--g200)">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span style="font-size:11px;color:var(--g400);display:flex;align-items:center;gap:5px">&#10003; Free Shipping</span>
+        <span style="font-size:11px;color:var(--g400);display:flex;align-items:center;gap:5px">&#10003; Secure Checkout</span>
+        <span style="font-size:11px;color:var(--g400);display:flex;align-items:center;gap:5px">&#10003; 7-Day Exchange</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RECOMMENDED -->
+<section class="sec sec-gray">
+  <div class="container">
+    <div class="sec-head anim">
+      <span class="sec-eyebrow">You May Also Like</span>
+      <h2>Complete Your <em>Look</em></h2>
+    </div>
+    <div class="pgrid" id="rec-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><div class="ft-logo">Abha Lifestyle</div><div class="ft-sub">Est. 2011 &middot; New Delhi</div><p class="ft-desc">Premium Indian ethnic fashion.</p></div>
+    <div><div class="ft-col-title">Shop</div><a href="shop.html?section=men" class="ft-link">Men</a><a href="shop.html?section=women" class="ft-link">Women</a><a href="shop.html?section=kids" class="ft-link">Kids</a></div>
+    <div><div class="ft-col-title">Info</div><a href="about.html" class="ft-link">About</a><a href="contact.html" class="ft-link">Contact</a></div>
+    <div><div class="ft-col-title">Visit</div><p style="font-size:13px;color:rgba(255,255,255,.33);line-height:1.9;margin-bottom:14px">A-1290, GD Colony, Mayur Vihar III, New Delhi</p><a href="tel:+919811143255" class="ft-link">+91 98111 43255</a></div>
+  </div>
+  <div class="footer-bottom"><div class="ft-copy">&copy; 2024 Abha Lifestyle</div></div>
+</footer>
+
+<a href="https://wa.me/919217002598" target="_blank" style="position:fixed;bottom:26px;right:80px;z-index:100;width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4)">&#128172;</a>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+function renderCartPage() {
+  CART.load();
+  var isEmpty = CART.items.length === 0;
+  document.getElementById('cart-empty').style.display = isEmpty ? 'block' : 'none';
+  document.getElementById('cart-table-wrap').style.display = isEmpty ? 'none' : 'block';
+  document.getElementById('cart-summary').style.opacity = isEmpty ? '.4' : '1';
+
+  if (!isEmpty) {
+    document.getElementById('cart-tbody').innerHTML = CART.items.map(function(item) {
+      var p = getProduct(item.id);
+      return '<tr>' +
+        '<td><div style="display:flex;gap:16px;align-items:center">' +
+          '<div class="cart-product-img"><img loading="lazy" src="'+(p?p.img:item.img)+'" alt="'+item.name+'" style="width:100%;height:100%;object-fit:cover" onerror="this.style.opacity=\'.3\'"></div>' +
+          '<div><a href="product.html?id='+item.id+'" style="font-size:14px;font-weight:700;color:#000;display:block;margin-bottom:4px">'+item.name+'</a>' +
+          '<div style="font-size:11px;color:var(--gold-d);font-weight:700;letter-spacing:1.5px;text-transform:uppercase">'+item.cat+'</div></div>' +
+        '</div></td>' +
+        '<td style="font-size:13px;font-weight:600">'+item.size+'</td>' +
+        '<td><div class="qty-ctrl" style="display:inline-flex">' +
+          '<button class="qb" onclick="CART.changeQty(\''+item.id+'\',\''+item.size+'\',-1);renderCartPage()">&#8722;</button>' +
+          '<span class="qn">'+item.qty+'</span>' +
+          '<button class="qb" onclick="CART.changeQty(\''+item.id+'\',\''+item.size+'\',1);renderCartPage()">&#43;</button>' +
+        '</div></td>' +
+        '<td style="text-align:right">' +
+          '<div style="font-family:\'Playfair Display\',serif;font-size:18px;font-weight:900">&#8377;'+(item.price*item.qty).toLocaleString('en-IN')+'</div>' +
+          '<button onclick="CART.remove(\''+item.id+'\',\''+item.size+'\');renderCartPage()" style="font-size:11px;color:var(--g400);background:none;border:none;cursor:pointer;margin-top:4px;letter-spacing:.5px">Remove</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  var total = CART.total();
+  document.getElementById('cart-subtotal').innerHTML = '&#8377;' + total.toLocaleString('en-IN');
+  document.getElementById('cart-total').innerHTML = '&#8377;' + total.toLocaleString('en-IN');
+
+  // WhatsApp order link
+  var msg = 'Hi Abha Lifestyle, I want to place an order:\n\n' + CART.items.map(function(i){
+    return '• ' + i.name + ' (Size: ' + i.size + ', Qty: ' + i.qty + ') — ₹' + (i.price * i.qty);
+  }).join('\n') + '\n\nTotal: ₹' + total;
+  document.getElementById('cart-wa-btn').href = 'https://wa.me/919217002598?text=' + encodeURIComponent(msg);
+}
+
+function applyCoupon() {
+  var code = document.getElementById('coupon-input').value.trim().toUpperCase();
+  var msg = document.getElementById('coupon-msg');
+  if (!code) { msg.textContent = 'Please enter a coupon code.'; msg.style.color = '#cc2222'; return; }
+  msg.textContent = 'Coupon "' + code + '" is not valid. Please contact us on WhatsApp for exclusive offers.';
+  msg.style.color = '#cc2222';
+}
+
+// Init
+renderCartPage();
+document.getElementById('rec-grid').innerHTML = getFeatured(4).map(productCardHTML).join('');
+</script>
+</body>
+</html>

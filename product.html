@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — Abha Lifestyle | Premium Indian Ethnic Wear ₹999</title>
+<meta name="description" content="Shop premium Indian ethnic wear at ₹999. Handcrafted kurtas, salwar suits, lehengas for Men, Women & Kids. Free shipping. Abha Lifestyle, New Delhi.">
+<meta name="keywords" content="Indian ethnic wear, kurta ₹999, salwar suit Delhi, lehenga online, Abha Lifestyle product">
+<meta property="og:title" content="Product — Abha Lifestyle">
+<meta property="og:description" content="Premium Indian ethnic wear at ₹999. Free shipping. Abha Lifestyle, New Delhi.">
+<meta property="og:image" content="images/women-navy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="preloader"><div class="pl-logo">Abha Lifestyle</div><div class="pl-bar"><div class="pl-fill"></div></div></div>
+
+<div class="marquee-bar">
+  <div class="mq-track"><div class="mq-inner">
+    <span class="mq-item"><b>FREE SHIPPING</b> Every Order</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>ALL PRODUCTS</b> At &#8377;999</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>EASY RETURNS</b> 7 Day Exchange</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>FREE SHIPPING</b> Every Order</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>ALL PRODUCTS</b> At &#8377;999</span><span class="mq-dot"></span>
+    <span class="mq-item"><b>EASY RETURNS</b> 7 Day Exchange</span><span class="mq-dot"></span>
+  </div></div>
+</div>
+
+<header id="site-header">
+  <a href="index.html" class="h-logo">Abha Lifestyle<small>Est. 2011 &nbsp;&middot;&nbsp; New Delhi</small></a>
+  <nav class="h-nav">
+    <a href="index.html">Home</a><a href="shop.html" class="active">Shop</a><a href="collections.html">Collections</a><a href="about.html">About</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="h-right">
+    <div class="h-search-box">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search" onkeydown="if(event.key==='Enter')window.location='shop.html?q='+this.value">
+    </div>
+    <button class="h-cart-btn" onclick="openCartDrawer()"><span>Bag</span><span class="cart-badge">0</span></button>
+    <div class="h-ham" onclick="openNav()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mob-nav" id="mob-nav">
+  <div class="mob-nav-head"><a href="index.html" class="h-logo">Abha Lifestyle</a><span class="mob-close" onclick="closeNav()">&#215;</span></div>
+  <div class="mob-links"><a href="index.html" class="mob-link">Home</a><a href="shop.html" class="mob-link">Shop</a><a href="collections.html" class="mob-link">Collections</a><a href="about.html" class="mob-link">About</a><a href="blog.html" class="mob-link">Journal</a><a href="contact.html" class="mob-link">Contact</a></div>
+</div>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cd-head"><div><h3>Your Bag</h3><div class="cd-head-cnt" id="cart-drawer-count">0 items</div></div><span class="cd-x" onclick="closeCartDrawer()">&#215;</span></div>
+  <div class="cd-body" id="cart-drawer-body"></div>
+  <div class="cd-foot">
+    <div class="cd-total"><span>Subtotal</span><strong id="cart-drawer-total">&#8377;0</strong></div>
+    <div class="cd-note">Shipping &amp; taxes calculated at checkout</div>
+    <button class="btn-checkout" onclick="window.location='checkout.html'">Proceed to Checkout</button>
+    <button class="btn-cont" onclick="closeCartDrawer()">Continue Shopping</button>
+  </div>
+</div>
+<div class="toast-stack" id="toast-stack"></div>
+<button class="btt" id="btt">&#8679;</button>
+
+<!-- BREADCRUMB -->
+<div style="padding:18px 52px;border-bottom:1px solid var(--g100)">
+  <div class="breadcrumb" style="justify-content:flex-start;color:var(--g400)">
+    <a href="index.html" style="color:var(--g400)">Home</a>
+    <span class="bc-sep">/</span>
+    <a href="shop.html" style="color:var(--g400)">Shop</a>
+    <span class="bc-sep">/</span>
+    <span id="pd-breadcrumb" style="color:var(--black)">Product</span>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div class="pd-layout container" id="pd-layout" style="display:none">
+  <!-- GALLERY -->
+  <div class="pd-gallery">
+    <div class="pd-main-img">
+      <img loading="lazy" id="pd-main-img" src="" alt="">
+    </div>
+    <div class="pd-thumbs" id="pd-thumbs"></div>
+  </div>
+
+  <!-- INFO -->
+  <div class="pd-info">
+    <div class="pd-cat" id="pd-cat"></div>
+    <h1 class="pd-name" id="pd-name"></h1>
+    <div class="pd-rating-row">
+      <span id="pd-stars"></span>
+      <span class="pd-rev-count" id="pd-revcount"></span>
+    </div>
+    <div class="pd-price" id="pd-price">&#8377;999</div>
+    <div class="pd-sku" id="pd-sku"></div>
+
+    <div class="pd-divider"></div>
+
+    <div class="pd-label">Description</div>
+    <p class="pd-desc" id="pd-desc"></p>
+
+    <div class="pd-divider"></div>
+
+    <!-- COLOR -->
+    <div id="pd-color-wrap" style="display:none">
+      <div class="pd-label">Color</div>
+      <div class="pd-colors" id="pd-colors"></div>
+    </div>
+
+    <!-- SIZE -->
+    <div class="pd-label">Select Size</div>
+    <div class="pd-sizes" id="pd-sizes"></div>
+    <p id="pd-size-err" style="font-size:12px;color:#cc2222;display:none;margin-bottom:12px">Please select a size to continue.</p>
+
+    <!-- QUANTITY -->
+    <div class="pd-label">Quantity</div>
+    <div class="pd-qty-wrap">
+      <div class="pd-qty">
+        <button class="pd-qb" onclick="changeQty(-1)">&#8722;</button>
+        <span class="pd-qn" id="pd-qty">1</span>
+        <button class="pd-qb" onclick="changeQty(1)">&#43;</button>
+      </div>
+      <span style="font-size:13px;color:var(--g400)" id="pd-stock"></span>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="pd-btns">
+      <button class="pd-atc" onclick="addToBag()">Add to Bag</button>
+      <button class="pd-wish" id="pd-wish-btn" onclick="toggleWish()">&#9825; Save to Wishlist</button>
+    </div>
+
+    <!-- WhatsApp Order -->
+    <a id="pd-wa-btn" href="#" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:#25d366;color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;margin-bottom:24px;transition:.26s" onmouseover="this.style.background='#1ea855'" onmouseout="this.style.background='#25d366'">
+      &#128172; Order on WhatsApp
+    </a>
+
+    <div class="pd-divider"></div>
+
+    <!-- META -->
+    <div class="pd-meta">
+      <div class="pd-meta-row"><span class="pd-meta-label">Material</span><span class="pd-meta-val" id="pd-material"></span></div>
+      <div class="pd-meta-row"><span class="pd-meta-label">Care</span><span class="pd-meta-val" id="pd-care"></span></div>
+      <div class="pd-meta-row"><span class="pd-meta-label">SKU</span><span class="pd-meta-val" id="pd-sku2"></span></div>
+      <div class="pd-meta-row"><span class="pd-meta-label">Shipping</span><span class="pd-meta-val">Free shipping on all orders</span></div>
+      <div class="pd-meta-row"><span class="pd-meta-label">Returns</span><span class="pd-meta-val">7-day easy exchange</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NOT FOUND -->
+<div id="pd-notfound" style="display:none" class="page-404">
+  <div class="err-num">404</div>
+  <h2 style="font-family:'Playfair Display',serif;font-size:32px;margin-bottom:12px">Product Not Found</h2>
+  <p style="color:#666;margin-bottom:32px">The product you're looking for doesn't exist or has been removed.</p>
+  <a href="shop.html" class="btn btn-black">Browse All Products</a>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<section class="sec sec-gray" id="related-sec" style="display:none">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Complete the Look</span>
+      <h2>You May Also <em>Like</em></h2>
+    </div>
+    <div class="pgrid" id="related-grid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS SECTION -->
+<section class="sec" id="reviews-sec" style="display:none">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Customer Reviews</span>
+      <h2>What They're <em>Saying</em></h2>
+    </div>
+    <div class="tgrid" id="reviews-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div><div class="ft-logo">Abha Lifestyle</div><div class="ft-sub">Est. 2011 &middot; New Delhi</div><p class="ft-desc">Premium Indian ethnic fashion for the modern family.</p></div>
+    <div><div class="ft-col-title">Shop</div><a href="shop.html?section=men" class="ft-link">Men</a><a href="shop.html?section=women" class="ft-link">Women</a><a href="shop.html?section=kids" class="ft-link">Kids</a><a href="shop.html?section=new" class="ft-link">New Arrivals</a></div>
+    <div><div class="ft-col-title">Info</div><a href="about.html" class="ft-link">About</a><a href="contact.html" class="ft-link">Contact</a></div>
+    <div><div class="ft-col-title">Visit</div><p style="font-size:13px;color:rgba(255,255,255,.33);line-height:1.9;margin-bottom:14px">A-1290, GD Colony<br>Mayur Vihar Phase III, New Delhi</p><a href="tel:+919811143255" class="ft-link">+91 98111 43255</a></div>
+  </div>
+  <div class="footer-bottom"><div class="ft-copy">&copy; 2024 Abha Lifestyle</div></div>
+</footer>
+
+<a href="https://wa.me/919217002598" target="_blank" style="position:fixed;bottom:26px;right:80px;z-index:100;width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4)">&#128172;</a>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+var currentProduct = null;
+var selectedSize = null;
+var qty = 1;
+
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('pd-qty').textContent = qty;
+}
+
+function selectSize(sz) {
+  selectedSize = sz;
+  document.querySelectorAll('.pd-sz').forEach(function(b){
+    b.classList.toggle('sel', b.dataset.size === sz);
+  });
+  document.getElementById('pd-size-err').style.display = 'none';
+}
+
+function addToBag() {
+  if (!currentProduct) return;
+  if (!selectedSize) {
+    document.getElementById('pd-size-err').style.display = 'block';
+    document.getElementById('pd-sizes').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  var item = {};
+  for (var k in currentProduct) item[k] = currentProduct[k];
+  item.size = selectedSize;
+  item.qty = qty;
+  for (var i = 0; i < qty - 1; i++) CART.add(item);
+  CART.add(item);
+}
+
+function toggleWish() {
+  if (!currentProduct) return;
+  var added = WISHLIST.toggle(currentProduct.id);
+  var btn = document.getElementById('pd-wish-btn');
+  btn.innerHTML = added ? '&#9829; Saved to Wishlist' : '&#9825; Save to Wishlist';
+  btn.style.color = added ? '#cc2222' : '';
+  showToast(added ? 'Saved to wishlist' : 'Removed from wishlist', added ? '&#9829;' : '&#9825;');
+}
+
+function switchImage(src) {
+  var main = document.getElementById('pd-main-img');
+  main.style.opacity = '0';
+  setTimeout(function(){ main.src = src; main.style.opacity = '1'; }, 180);
+  document.querySelectorAll('.pd-thumb').forEach(function(t){ t.classList.toggle('active', t.querySelector('img').src.includes(src.split('/').pop())); });
+}
+
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id');
+  var p = id ? getProduct(id) : null;
+
+  if (!p) {
+    document.getElementById('pd-notfound').style.display = 'flex';
+    document.title = 'Product Not Found — Abha Lifestyle';
+    return;
+  }
+
+  currentProduct = p;
+  document.title = p.name + ' — Abha Lifestyle';
+  document.getElementById('pd-breadcrumb').textContent = p.name;
+  document.getElementById('pd-layout').style.display = 'grid';
+
+  // Gallery
+  document.getElementById('pd-main-img').src = p.imgs[0];
+  document.getElementById('pd-main-img').alt = p.name;
+  document.getElementById('pd-thumbs').innerHTML = p.imgs.map(function(img, i){
+    return '<div class="pd-thumb'+(i===0?' active':'')+'" onclick="switchImage(\''+img+'\')">' +
+      '<img loading="lazy" src="'+img+'" alt="View '+i+'" onerror="this.style.opacity=\'.3\'">' +
+    '</div>';
+  }).join('');
+
+  // Info
+  document.getElementById('pd-cat').textContent = p.cat;
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-stars').innerHTML = starsHTML(p.rating, 14);
+  document.getElementById('pd-revcount').textContent = '(' + p.reviews + ' reviews)';
+  document.getElementById('pd-price').innerHTML = '&#8377;' + p.price.toLocaleString('en-IN');
+  document.getElementById('pd-sku').textContent = 'SKU: ' + p.sku;
+  document.getElementById('pd-desc').textContent = p.desc;
+  document.getElementById('pd-material').textContent = p.material;
+  document.getElementById('pd-care').textContent = p.care;
+  document.getElementById('pd-sku2').textContent = p.sku;
+  document.getElementById('pd-stock').textContent = p.stock + ' pieces available';
+
+  // Sizes
+  document.getElementById('pd-sizes').innerHTML = p.sizes.map(function(s){
+    return '<button class="pd-sz" data-size="'+s+'" onclick="selectSize(\''+s+'\')">'+s+'</button>';
+  }).join('');
+
+  // Colors
+  if (p.colors && p.colors.length) {
+    document.getElementById('pd-color-wrap').style.display = 'block';
+    document.getElementById('pd-colors').innerHTML = p.colors.map(function(c,i){
+      return '<div class="pd-color'+(i===0?' sel':'')+'" style="background:'+c+'" title="'+c+'" onclick="document.querySelectorAll(\'.pd-color\').forEach(function(x){x.classList.remove(\'sel\')});this.classList.add(\'sel\')"></div>';
+    }).join('');
+  }
+
+  // WhatsApp link
+  var waMsg = 'Hi Abha Lifestyle, I want to order:\n' + p.name + '\nPrice: ₹' + p.price + '\nSKU: ' + p.sku;
+  document.getElementById('pd-wa-btn').href = 'https://wa.me/919217002598?text=' + encodeURIComponent(waMsg);
+
+  // Wishlist state
+  if (WISHLIST.has(p.id)) {
+    var wb = document.getElementById('pd-wish-btn');
+    wb.innerHTML = '&#9829; Saved to Wishlist';
+    wb.style.color = '#cc2222';
+  }
+
+  // Related products
+  var related = getRelated(p.id, 4);
+  if (related.length) {
+    document.getElementById('related-sec').style.display = 'block';
+    document.getElementById('related-grid').innerHTML = related.map(productCardHTML).join('');
+  }
+
+  // Reviews (static sample)
+  document.getElementById('reviews-sec').style.display = 'block';
+  var reviews = [
+    { name:'Meera K.', loc:'Delhi', rating:5, q:'Absolutely love the quality! The fabric is so premium and the fit is perfect. Ordered it for my sister\'s wedding and everyone loved it.', ver:true },
+    { name:'Ankit S.', loc:'Noida', rating:5, q:'Great product, fast delivery. The color is exactly as shown in the photo. Will definitely order again from Abha Lifestyle.', ver:true },
+    { name:'Pooja R.', loc:'Ghaziabad', rating:4, q:'Beautiful product. The embroidery work is exceptional. Slightly longer than expected but overall very happy with the purchase.', ver:true },
+  ];
+  document.getElementById('reviews-grid').innerHTML = reviews.map(function(r){
+    var stars = '';
+    for (var i=0;i<5;i++) stars += i<r.rating?'&#9733;':'&#9734;';
+    return '<div class="tcard"><div class="t-stars">'+stars+'</div><p class="t-q">'+r.q+'</p>' +
+      '<div class="t-author"><div class="t-av">&#128100;</div><div><div class="t-name">'+r.name+'</div><div class="t-loc">'+r.loc+'</div>'+(r.ver?'<div class="t-ver">&#10003; Verified Purchase</div>':'')+'</div></div></div>';
+  }).join('');
+
+  initScrollAnim();
+})();
+</script>
+</body>
+</html>
