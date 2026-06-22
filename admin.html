@@ -74,8 +74,10 @@
 <!-- ===================== SIDEBAR ===================== -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <div class="sidebar-logo"><div class="icon">🥻</div><h2>Abha Lifestyle</h2></div>
-    <div class="sidebar-subtitle">Admin Panel</div>
+    <div class="sidebar-logo">
+      <div class="icon">🥻</div>
+      <h2>Abha Lifestyle<span>Admin Panel</span></h2>
+    </div>
   </div>
   <div class="sidebar-admin">
     <div class="admin-avatar">👤</div>
@@ -125,10 +127,38 @@
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-icon gold">💰</div><div class="stat-info"><strong id="statRevenue">₹0</strong><span>Total Revenue (Paid)</span><div class="trend up">↑ +18% this month</div></div></div>
-      <div class="stat-card"><div class="stat-icon blue">📦</div><div class="stat-info"><strong id="statOrders">0</strong><span>Total Orders</span><div class="trend up">↑ 3 new today</div></div></div>
-      <div class="stat-card"><div class="stat-icon orange">⏳</div><div class="stat-info"><strong id="statPending">0</strong><span>Pending Orders</span><div class="trend down">Action needed</div></div></div>
-      <div class="stat-card"><div class="stat-icon green">👗</div><div class="stat-info"><strong id="statProducts">0</strong><span>Total Products</span><div class="trend up">↑ 2 new this week</div></div></div>
+      <div class="stat-card s-revenue">
+        <div class="stat-card-inner">
+          <div class="stat-top"><div class="stat-icon-bg c-gold">💰</div></div>
+          <div class="stat-val" id="statRevenue">₹0</div>
+          <div class="stat-label">Total Revenue (Paid)</div>
+          <div class="stat-trend up">↑ +18% this month</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-top"><div class="stat-icon-bg c-blue">📦</div></div>
+          <div class="stat-val" id="statOrders">0</div>
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-trend up">↑ 3 new today</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-top"><div class="stat-icon-bg c-orange">⏳</div></div>
+          <div class="stat-val" id="statPending">0</div>
+          <div class="stat-label">Pending Orders</div>
+          <div class="stat-trend neutral">Action needed</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-inner">
+          <div class="stat-top"><div class="stat-icon-bg c-green">👗</div></div>
+          <div class="stat-val" id="statProducts">0</div>
+          <div class="stat-label">Total Products</div>
+          <div class="stat-trend up">↑ 2 new this week</div>
+        </div>
+      </div>
     </div>
 
     <div class="dash-grid-3">
