@@ -1,5 +1,5 @@
 // ============================================================
-//  INDIA FASHION — ADMIN PANEL (Complete Order Management)
+//  ABHA LIFESTYLE — ADMIN PANEL (Complete Order Management)
 // ============================================================
 
 // ===== DEFAULT DATA =====
@@ -28,8 +28,8 @@ const DEFAULT_ORDERS = [
 ];
 
 const DEFAULT_RETURNS = [
-  { id: "RET-001", orderId: "ORD-1005", customerName: "Neha Malhotra", phone: "9811122233", product: "Anarkali Suit Set", reason: "size", reasonDetail: "Size M bahut badi aayi", requestDate: "2026-06-16", status: "approved", refundAmount: 2800, refundMethod: "Card" },
-  { id: "RET-002", orderId: "ORD-1001", customerName: "Priya Sharma",  phone: "9876543210", product: "Banarasi Silk Saree", reason: "quality", reasonDetail: "Rang thoda different tha photo se", requestDate: "2026-06-20", status: "pending", refundAmount: 4500, refundMethod: "UPI" },
+  { id: "RET-001", orderId: "ORD-1005", customerName: "Neha Malhotra", phone: "9811122233", product: "Anarkali Suit Set", reason: "size", reasonDetail: "Size M was too large", requestDate: "2026-06-16", status: "approved", refundAmount: 2800, refundMethod: "Card" },
+  { id: "RET-002", orderId: "ORD-1001", customerName: "Priya Sharma",  phone: "9876543210", product: "Banarasi Silk Saree", reason: "quality", reasonDetail: "Colour was slightly different from the photo", requestDate: "2026-06-20", status: "pending", refundAmount: 4500, refundMethod: "UPI" },
 ];
 
 const CLOTHING_EMOJIS = ['👗','👘','🥻','👙','👚','👕','👔','🩱','🩲','🩳','👖','🧣','🧤','🧢','👒','🎩','💍','👜','👛','👝','🎀','✨','👰','🤵','🥿','👠','👡','👢','🧥','🥾'];
@@ -103,7 +103,7 @@ function renderDashboard() {
   if (lowEl) {
     const low = products.filter(p => p.stock <= 5);
     lowEl.innerHTML = low.length === 0
-      ? '<p style="color:#aaa;text-align:center;padding:20px">Sab products ka stock thik hai ✅</p>'
+      ? '<p style="color:#aaa;text-align:center;padding:20px">All products are in stock ✅</p>'
       : low.map(p => `
         <div class="low-stock-row">
           <span>${p.emoji} ${p.name}</span>
@@ -338,7 +338,7 @@ function saveOrderEdit() {
   save();
   closeModal('orderEditModal');
   renderOrdersTable();
-  showToast(`Order #${o.id} update ho gaya ✅`, 'success');
+  showToast(`Order #${o.id} updated successfully ✅`, 'success');
 }
 
 // ===== ADD NEW ORDER =====
@@ -405,7 +405,7 @@ function saveNewOrder() {
   closeModal('addOrderModal');
   renderOrdersTable();
   renderDashboard();
-  showToast(`Naya order #${newId} add ho gaya! 🎉`, 'success');
+  showToast(`New order #${newId} has been added! 🎉`, 'success');
 }
 
 // ===== CANCEL ORDER =====
@@ -419,7 +419,7 @@ function cancelOrder(orderId) {
   o.paymentStatus = o.paymentStatus === 'paid' ? 'refunded' : o.paymentStatus;
   save();
   renderOrdersTable();
-  showToast(`Order #${orderId} cancel ho gaya`, 'info');
+  showToast(`Order #${orderId} has been cancelled`, 'info');
 }
 
 // ===== ORDER FILTER TABS =====
@@ -480,7 +480,7 @@ function rejectReturn(id) {
   if (!r) return;
   r.status = 'rejected';
   save(); renderReturnsTable();
-  showToast(`Return #${id} reject ho gaya`, 'info');
+  showToast(`Return #${id} has been rejected`, 'info');
 }
 
 function processRefund(id) {
@@ -490,7 +490,7 @@ function processRefund(id) {
   const o = orders.find(x => x.id === r.orderId);
   if (o) o.paymentStatus = 'refunded';
   save(); renderReturnsTable();
-  showToast(`₹${r.refundAmount.toLocaleString('en-IN')} refund process ho gaya 💰`, 'success');
+  showToast(`₹${r.refundAmount.toLocaleString('en-IN')} refund processed successfully 💰`, 'success');
 }
 
 function openAddReturnModal() {
@@ -517,7 +517,7 @@ function saveReturn() {
   save();
   closeModal('addReturnModal');
   renderReturnsTable();
-  showToast(`Return request #${newId} add ho gayi ✅`, 'success');
+  showToast(`Return request #${newId} has been added ✅`, 'success');
 }
 
 // ===== CUSTOMERS =====
@@ -592,14 +592,14 @@ function renderProductsTable() {
 
 function updateStock(id, val) {
   const p = products.find(x => x.id === id);
-  if (p) { p.stock = Math.max(0, parseInt(val) || 0); save(); renderProductsTable(); showToast('Stock update ho gaya ✅', 'success'); }
+  if (p) { p.stock = Math.max(0, parseInt(val) || 0); save(); renderProductsTable(); showToast('Stock updated successfully ✅', 'success'); }
 }
 
 function openAddProductForm() {
   editingProductId = null;
   selectedEmoji = '👗';
   document.getElementById('productForm').reset();
-  document.getElementById('formTitle').textContent = '➕ Naya Product Add Karein';
+  document.getElementById('formTitle').textContent = '➕ Add New Product';
   setText('emojiPreview', selectedEmoji);
   document.querySelectorAll('.emoji-opt').forEach(e => e.classList.toggle('selected', e.dataset.emoji === selectedEmoji));
   openModal('productFormModal');
@@ -610,7 +610,7 @@ function editProduct(id) {
   if (!p) return;
   editingProductId = id;
   selectedEmoji = p.emoji || '👗';
-  document.getElementById('formTitle').textContent = '✏️ Product Edit Karein';
+  document.getElementById('formTitle').textContent = '✏️ Edit Product';
   document.getElementById('fName').value        = p.name;
   document.getElementById('fCategory').value    = p.category;
   document.getElementById('fPrice').value       = p.price;
@@ -637,11 +637,11 @@ function saveProduct() {
   if (editingProductId) {
     const idx = products.findIndex(p => p.id === editingProductId);
     if (idx !== -1) { products[idx] = { ...products[idx], name, category: cat, price, originalPrice: orig, emoji: selectedEmoji, stock, badge, description: desc }; }
-    showToast('Product update ho gaya ✅', 'success');
+    showToast('Product updated successfully ✅', 'success');
   } else {
     const newId = Math.max(0, ...products.map(p => p.id)) + 1;
     products.push({ id: newId, name, category: cat, price, originalPrice: orig, emoji: selectedEmoji, badge, stock, description: desc, rating: 4.5, reviews: 0, sizes: ['S','M','L','XL'], colors: ['#8B0000'] });
-    showToast('Naya product add ho gaya! 🎉', 'success');
+    showToast('New product has been added! 🎉', 'success');
   }
   save(); closeModal('productFormModal'); renderProductsTable(); renderDashboard();
 }
@@ -650,7 +650,7 @@ function deleteProduct(id) {
   if (!confirm('Are you sure you want to delete this product?')) return;
   products = products.filter(p => p.id !== id);
   save(); renderProductsTable(); renderDashboard();
-  showToast('Product delete ho gaya', 'info');
+  showToast('Product has been deleted', 'info');
 }
 
 function searchProducts(val) { productSearch = val; renderProductsTable(); }
@@ -673,14 +673,14 @@ function pickEmoji(e) {
 
 function populateCategoryOptions() {
   const sel = document.getElementById('fCategory');
-  if (sel) sel.innerHTML = `<option value="">-- Category chunein --</option>` + CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+  if (sel) sel.innerHTML = `<option value="">-- Select Category --</option>` + CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
 }
 
 // ===== SETTINGS =====
-function toggleSetting(el) { el.classList.toggle('on'); showToast('Setting save ho gayi ✅', 'success'); }
+function toggleSetting(el) { el.classList.toggle('on'); showToast('Setting saved ✅', 'success'); }
 
 function saveStoreSettings() {
-  showToast('Store settings save ho gayi ✅', 'success');
+  showToast('Store settings saved successfully ✅', 'success');
 }
 
 // ===== MODAL HELPERS =====
@@ -713,14 +713,14 @@ function showToast(msg, type = 'info') {
 function setText(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
 function toggleSidebar() { document.querySelector('.sidebar')?.classList.toggle('mobile-open'); }
 function viewSite() { window.open('index.html', '_blank'); }
-function resetAll() { if (!confirm('Sab data reset ho jayega?')) return; localStorage.clear(); location.reload(); }
+function resetAll() { if (!confirm('All data will be reset. Are you sure?')) return; localStorage.clear(); location.reload(); }
 function exportOrders() {
   const rows = [['Order ID','Customer','Phone','Product','Amount','Payment','Status','Date']];
   orders.forEach(o => rows.push([o.id, o.customerName, o.phone, o.product, o.amount, o.paymentMethod+' ('+o.paymentStatus+')', o.orderStatus, o.orderDate]));
   const csv  = rows.map(r => r.join(',')).join('\n');
   const blob = new Blob([csv], {type:'text/csv'});
   const a    = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'orders.csv'; a.click();
-  showToast('Orders export ho gayi 📥', 'success');
+  showToast('Orders exported successfully 📥', 'success');
 }
 
 // ===== INIT =====

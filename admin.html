@@ -117,18 +117,18 @@
   <!-- ===================== DASHBOARD ===================== -->
   <section class="page-section active" id="section-dashboard">
     <div class="page-header">
-      <div><h2>📊 Dashboard</h2><p>Aaj ka business overview — 21 June 2026</p></div>
+      <div><h2>📊 Dashboard</h2><p>Today's business overview — 21 June 2026</p></div>
       <div class="header-actions">
-        <button class="btn-secondary" onclick="showSection('orders',document.querySelector('[onclick*=orders]'));openAddOrderModal()">➕ Naya Order</button>
-        <button class="btn-add" onclick="showSection('products',document.querySelector('[onclick*=products]'));openAddProductForm()">➕ Naya Product</button>
+        <button class="btn-secondary" onclick="showSection('orders',document.querySelector('[onclick*=orders]'));openAddOrderModal()">➕ Add Order</button>
+        <button class="btn-add" onclick="showSection('products',document.querySelector('[onclick*=products]'));openAddProductForm()">➕ Add Product</button>
       </div>
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-icon gold">💰</div><div class="stat-info"><strong id="statRevenue">₹0</strong><span>Total Revenue (Paid)</span><div class="trend up">↑ +18% is mahine</div></div></div>
-      <div class="stat-card"><div class="stat-icon blue">📦</div><div class="stat-info"><strong id="statOrders">0</strong><span>Total Orders</span><div class="trend up">↑ Aaj 3 naye</div></div></div>
+      <div class="stat-card"><div class="stat-icon gold">💰</div><div class="stat-info"><strong id="statRevenue">₹0</strong><span>Total Revenue (Paid)</span><div class="trend up">↑ +18% this month</div></div></div>
+      <div class="stat-card"><div class="stat-icon blue">📦</div><div class="stat-info"><strong id="statOrders">0</strong><span>Total Orders</span><div class="trend up">↑ 3 new today</div></div></div>
       <div class="stat-card"><div class="stat-icon orange">⏳</div><div class="stat-info"><strong id="statPending">0</strong><span>Pending Orders</span><div class="trend down">Action needed</div></div></div>
-      <div class="stat-card"><div class="stat-icon green">👗</div><div class="stat-info"><strong id="statProducts">0</strong><span>Total Products</span><div class="trend up">↑ 2 naye is hafte</div></div></div>
+      <div class="stat-card"><div class="stat-icon green">👗</div><div class="stat-info"><strong id="statProducts">0</strong><span>Total Products</span><div class="trend up">↑ 2 new this week</div></div></div>
     </div>
 
     <div class="dash-grid-3">
@@ -153,7 +153,7 @@
     <div class="card" style="margin-bottom:16px">
       <div class="card-header">
         <h3>📦 Recent Orders</h3>
-        <button style="font-size:12px;color:var(--primary);background:none;border:none;font-weight:700" onclick="showSection('orders',document.querySelector('[onclick*=orders]'))">Sab Dekhein →</button>
+        <button style="font-size:12px;color:var(--primary);background:none;border:none;font-weight:700" onclick="showSection('orders',document.querySelector('[onclick*=orders]'))">View All →</button>
       </div>
       <div class="card-body" style="padding:0">
         <div class="table-container">
@@ -170,10 +170,10 @@
       <div class="card-header"><h3>⚡ Quick Actions</h3></div>
       <div class="card-body">
         <div class="quick-actions">
-          <button class="quick-action-btn" onclick="showSection('orders',document.querySelector('[onclick*=orders]'));openAddOrderModal()"><span class="icon">📝</span>Naya Order Add</button>
-          <button class="quick-action-btn" onclick="showSection('products',document.querySelector('[onclick*=products]'));openAddProductForm()"><span class="icon">➕</span>Product Add</button>
-          <button class="quick-action-btn" onclick="exportOrders()"><span class="icon">📥</span>Orders Export</button>
-          <button class="quick-action-btn" onclick="showSection('returns',document.querySelector('[onclick*=returns]'))"><span class="icon">🔄</span>Returns Dekhein</button>
+          <button class="quick-action-btn" onclick="showSection('orders',document.querySelector('[onclick*=orders]'));openAddOrderModal()"><span class="icon">📝</span>Add New Order</button>
+          <button class="quick-action-btn" onclick="showSection('products',document.querySelector('[onclick*=products]'));openAddProductForm()"><span class="icon">➕</span>Add Product</button>
+          <button class="quick-action-btn" onclick="exportOrders()"><span class="icon">📥</span>Export Orders</button>
+          <button class="quick-action-btn" onclick="showSection('returns',document.querySelector('[onclick*=returns]'))"><span class="icon">🔄</span>View Returns</button>
         </div>
       </div>
     </div>
@@ -182,16 +182,16 @@
   <!-- ===================== ORDERS ===================== -->
   <section class="page-section" id="section-orders">
     <div class="page-header">
-      <div><h2>📦 Order Management</h2><p>Saare orders ka poora lifecycle yahan manage karein</p></div>
+      <div><h2>📦 Order Management</h2><p>Manage the complete lifecycle of all your orders here</p></div>
       <div class="header-actions">
         <button class="btn-export" onclick="exportOrders()">📥 CSV Export</button>
-        <button class="btn-add" onclick="openAddOrderModal()">➕ Naya Order Add</button>
+        <button class="btn-add" onclick="openAddOrderModal()">➕ Add New Order</button>
       </div>
     </div>
 
     <!-- Status Tabs -->
     <div class="order-tabs">
-      <button class="order-tab active" onclick="filterOrders('all',this)">📋 Sab <span class="count" id="tab-count-all">0</span></button>
+      <button class="order-tab active" onclick="filterOrders('all',this)">📋 All <span class="count" id="tab-count-all">0</span></button>
       <button class="order-tab" onclick="filterOrders('pending',this)">⏳ Pending <span class="count" id="tab-count-pending">0</span></button>
       <button class="order-tab" onclick="filterOrders('confirmed',this)">✅ Confirmed <span class="count" id="tab-count-confirmed">0</span></button>
       <button class="order-tab" onclick="filterOrders('processing',this)">🔄 Processing <span class="count" id="tab-count-processing">0</span></button>
@@ -202,7 +202,7 @@
 
     <!-- Search -->
     <div class="products-toolbar">
-      <div class="toolbar-search"><span>🔍</span><input type="text" placeholder="Order ID, customer naam, phone..." oninput="searchOrders(this.value)" /></div>
+      <div class="toolbar-search"><span>🔍</span><input type="text" placeholder="Order ID, customer name, phone..." oninput="searchOrders(this.value)" /></div>
     </div>
 
     <div class="card">
@@ -231,16 +231,16 @@
   <!-- ===================== PRODUCTS ===================== -->
   <section class="page-section" id="section-products">
     <div class="page-header">
-      <div><h2>👗 Products</h2><p>Products add, edit, delete aur stock manage karein</p></div>
+      <div><h2>👗 Products</h2><p>Add, edit, delete and manage stock for products</p></div>
       <div class="header-actions">
         <button class="btn-secondary" onclick="resetAllProducts()">🔄 Reset</button>
-        <button class="btn-add" onclick="openAddProductForm()">➕ Naya Product</button>
+        <button class="btn-add" onclick="openAddProductForm()">➕ Add Product</button>
       </div>
     </div>
     <div class="products-toolbar">
-      <div class="toolbar-search"><span>🔍</span><input type="text" placeholder="Product dhundein..." oninput="searchProducts(this.value)" /></div>
+      <div class="toolbar-search"><span>🔍</span><input type="text" placeholder="Search products..." oninput="searchProducts(this.value)" /></div>
       <select class="toolbar-select" onchange="filterProductsByCategory(this.value)">
-        <option value="all">Sab Categories</option>
+        <option value="all">All Categories</option>
         <option value="Saree">Sarees</option>
         <option value="Lehenga">Lehengas</option>
         <option value="Salwar Kameez">Salwar Suits</option>
@@ -266,7 +266,7 @@
   <!-- ===================== RETURNS ===================== -->
   <section class="page-section" id="section-returns">
     <div class="page-header">
-      <div><h2>🔄 Returns & Refunds</h2><p>Customer return requests aur refunds manage karein</p></div>
+      <div><h2>🔄 Returns & Refunds</h2><p>Manage customer return requests and refunds</p></div>
       <div class="header-actions">
         <button class="btn-add" onclick="openAddReturnModal()">➕ Return Request Add</button>
       </div>
@@ -286,7 +286,7 @@
   <!-- ===================== CUSTOMERS ===================== -->
   <section class="page-section" id="section-customers">
     <div class="page-header">
-      <div><h2>👥 Customers</h2><p>Saare customers aur unki order history</p></div>
+      <div><h2>👥 Customers</h2><p>All customers and their order history</p></div>
     </div>
     <div class="customers-grid" id="customersGrid"></div>
   </section>
@@ -294,8 +294,8 @@
   <!-- ===================== SETTINGS ===================== -->
   <section class="page-section" id="section-settings">
     <div class="page-header">
-      <div><h2>⚙️ Settings</h2><p>Store ki settings manage karein</p></div>
-      <div class="header-actions"><button class="btn-add" onclick="saveStoreSettings()">💾 Save Karein</button></div>
+      <div><h2>⚙️ Settings</h2><p>Manage your store settings</p></div>
+      <div class="header-actions"><button class="btn-add" onclick="saveStoreSettings()">💾 Save Settings</button></div>
     </div>
     <div class="settings-grid">
       <div class="card">
@@ -312,10 +312,10 @@
       <div class="card">
         <div class="card-header"><h3>🔔 Notifications</h3></div>
         <div class="card-body">
-          <div class="setting-row"><div class="setting-info"><strong>Naye Orders Ka Alert</strong><span>Order aane par notify karein</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
-          <div class="setting-row"><div class="setting-info"><strong>Low Stock Alert</strong><span>Stock 5 se kam hone par</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
-          <div class="setting-row"><div class="setting-info"><strong>Return Requests</strong><span>Naya return aane par</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
-          <div class="setting-row"><div class="setting-info"><strong>Daily Report Email</strong><span>Roz subah sales report</span></div><button class="toggle" onclick="toggleSetting(this)"></button></div>
+          <div class="setting-row"><div class="setting-info"><strong>New Order Alerts</strong><span>Get notified when a new order arrives</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
+          <div class="setting-row"><div class="setting-info"><strong>Low Stock Alert</strong><span>When stock drops below 5</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
+          <div class="setting-row"><div class="setting-info"><strong>Return Requests</strong><span>When a new return request arrives</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
+          <div class="setting-row"><div class="setting-info"><strong>Daily Report Email</strong><span>Daily morning sales report</span></div><button class="toggle" onclick="toggleSetting(this)"></button></div>
         </div>
       </div>
       <div class="card">
@@ -334,13 +334,13 @@
         <div class="card-body">
           <div class="setting-row"><div class="setting-info"><strong>UPI</strong><span>GPay, PhonePe, Paytm</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
           <div class="setting-row"><div class="setting-info"><strong>Credit / Debit Card</strong><span>Visa, Mastercard</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
-          <div class="setting-row"><div class="setting-info"><strong>Cash On Delivery (COD)</strong><span>Ghar par payment</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
+          <div class="setting-row"><div class="setting-info"><strong>Cash On Delivery (COD)</strong><span>Pay at home on delivery</span></div><button class="toggle on" onclick="toggleSetting(this)"></button></div>
           <div class="setting-row"><div class="setting-info"><strong>Net Banking</strong><span>Bank transfer</span></div><button class="toggle" onclick="toggleSetting(this)"></button></div>
         </div>
       </div>
     </div>
     <div style="margin-top:16px">
-      <button class="btn-secondary" style="color:var(--danger);border-color:var(--danger)" onclick="resetAll()">🗑️ Sab Data Reset Karein</button>
+      <button class="btn-secondary" style="color:var(--danger);border-color:var(--danger)" onclick="resetAll()">🗑️ Reset All Data</button>
     </div>
   </section>
 
@@ -369,7 +369,7 @@
         <!-- Customer Info -->
         <div class="detail-section">
           <h4>👤 Customer Information</h4>
-          <div class="detail-row"><span class="label">Naam</span><span class="value" id="detailCustomer">—</span></div>
+          <div class="detail-row"><span class="label">Name</span><span class="value" id="detailCustomer">—</span></div>
           <div class="detail-row"><span class="label">Phone</span><span class="value" id="detailPhone">—</span></div>
           <div class="detail-row"><span class="label">Email</span><span class="value" id="detailEmail">—</span></div>
           <div class="detail-row"><span class="label">Address</span><span class="value" id="detailAddress">—</span></div>
@@ -390,7 +390,7 @@
       </div>
     </div>
     <div class="form-modal-footer">
-      <button class="btn-cancel" onclick="closeModal('orderDetailModal');openOrderEdit(viewingOrderId)">✏️ Edit Karein</button>
+      <button class="btn-cancel" onclick="closeModal('orderDetailModal');openOrderEdit(viewingOrderId)">✏️ Edit Order</button>
       <button class="btn-save" onclick="closeModal('orderDetailModal')">Close</button>
     </div>
   </div>
@@ -405,7 +405,7 @@
     </div>
     <div class="form-modal-body">
       <div class="form-grid">
-        <div class="form-group"><label>Customer Naam</label><input type="text" id="editCustomerName" /></div>
+        <div class="form-group"><label>Customer Name</label><input type="text" id="editCustomerName" /></div>
         <div class="form-group"><label>Phone</label><input type="text" id="editPhone" /></div>
         <div class="form-group"><label>Email</label><input type="email" id="editEmail" /></div>
         <div class="form-group"><label>Delivery Address</label><input type="text" id="editAddress" /></div>
@@ -441,7 +441,7 @@
     </div>
     <div class="form-modal-footer">
       <button class="btn-cancel" onclick="closeModal('orderEditModal')">Cancel</button>
-      <button class="btn-save" onclick="saveOrderEdit()">💾 Update Karein</button>
+      <button class="btn-save" onclick="saveOrderEdit()">💾 Save Changes</button>
     </div>
   </div>
 </div>
@@ -450,18 +450,18 @@
 <div class="form-modal-overlay" id="addOrderModal" onclick="if(event.target===this)closeModal('addOrderModal')">
   <div class="form-modal wide">
     <div class="form-modal-header">
-      <h3>➕ Naya Order Add Karein</h3>
+      <h3>➕ Add New Order</h3>
       <button class="modal-close-btn" onclick="closeModal('addOrderModal')">✕</button>
     </div>
     <div class="form-modal-body">
       <form id="addOrderForm" onsubmit="return false">
         <div class="form-grid">
-          <div class="form-group"><label>Customer Ka Naam *</label><input type="text" id="newOrderName" placeholder="Jaise: Priya Sharma" /></div>
+          <div class="form-group"><label>Customer Name *</label><input type="text" id="newOrderName" placeholder="E.g. Priya Sharma" /></div>
           <div class="form-group"><label>Phone Number *</label><input type="text" id="newOrderPhone" placeholder="98765 43210" /></div>
           <div class="form-group"><label>Email (optional)</label><input type="email" id="newOrderEmail" placeholder="email@gmail.com" /></div>
-          <div class="form-group"><label>Delivery Address *</label><input type="text" id="newOrderAddress" placeholder="Ghar ka pura address" /></div>
+          <div class="form-group"><label>Delivery Address *</label><input type="text" id="newOrderAddress" placeholder="Full delivery address" /></div>
 
-          <div class="form-group full"><label>Product Select Karein *</label>
+          <div class="form-group full"><label>Select Product *</label>
             <select id="newOrderProduct" onchange="calcNewOrderTotal()"></select>
           </div>
 
@@ -493,7 +493,7 @@
             <input type="date" id="newOrderDelivery" />
           </div>
           <div class="form-group"><label>Notes / Special Req.</label>
-            <input type="text" id="newOrderNotes" placeholder="Koi khaas baat..." />
+            <input type="text" id="newOrderNotes" placeholder="Any special instructions..." />
           </div>
 
           <div class="form-group full">
@@ -505,7 +505,7 @@
     </div>
     <div class="form-modal-footer">
       <button class="btn-cancel" onclick="closeModal('addOrderModal')">Cancel</button>
-      <button class="btn-save" onclick="saveNewOrder()">✅ Order Place Karein</button>
+      <button class="btn-save" onclick="saveNewOrder()">✅ Place Order</button>
     </div>
   </div>
 </div>
@@ -514,22 +514,22 @@
 <div class="form-modal-overlay" id="addReturnModal" onclick="if(event.target===this)closeModal('addReturnModal')">
   <div class="form-modal">
     <div class="form-modal-header">
-      <h3>🔄 Return Request Add Karein</h3>
+      <h3>🔄 Add Return Request</h3>
       <button class="modal-close-btn" onclick="closeModal('addReturnModal')">✕</button>
     </div>
     <div class="form-modal-body">
       <form id="addReturnForm" onsubmit="return false">
         <div class="form-grid">
-          <div class="form-group"><label>Order ID *</label><input type="text" id="retOrderId" placeholder="Jaise: ORD-1001" /></div>
-          <div class="form-group"><label>Customer Naam *</label><input type="text" id="retCustomerName" /></div>
+          <div class="form-group"><label>Order ID *</label><input type="text" id="retOrderId" placeholder="E.g. ORD-1001" /></div>
+          <div class="form-group"><label>Customer Name *</label><input type="text" id="retCustomerName" /></div>
           <div class="form-group"><label>Phone</label><input type="text" id="retPhone" /></div>
-          <div class="form-group"><label>Product *</label><input type="text" id="retProduct" placeholder="Product ka naam" /></div>
+          <div class="form-group"><label>Product *</label><input type="text" id="retProduct" placeholder="Product name" /></div>
           <div class="form-group"><label>Return Reason *</label>
             <select id="retReason">
-              <option value="size">Size fit nahi aayi</option>
+              <option value="size">Size did not fit</option>
               <option value="quality">Quality issue</option>
-              <option value="wrong">Wrong product mila</option>
-              <option value="damage">Damaged aayi</option>
+              <option value="wrong">Wrong product received</option>
+              <option value="damage">Item arrived damaged</option>
               <option value="other">Other</option>
             </select>
           </div>
@@ -539,13 +539,13 @@
               <option value="UPI">UPI</option><option value="Card">Card</option><option value="Cash">Cash</option>
             </select>
           </div>
-          <div class="form-group"><label>Detail / Description</label><input type="text" id="retDetail" placeholder="Thodi aur detail..." /></div>
+          <div class="form-group"><label>Detail / Description</label><input type="text" id="retDetail" placeholder="Additional details..." /></div>
         </div>
       </form>
     </div>
     <div class="form-modal-footer">
       <button class="btn-cancel" onclick="closeModal('addReturnModal')">Cancel</button>
-      <button class="btn-save" onclick="saveReturn()">✅ Return Add Karein</button>
+      <button class="btn-save" onclick="saveReturn()">✅ Add Return</button>
     </div>
   </div>
 </div>
@@ -554,24 +554,24 @@
 <div class="form-modal-overlay" id="productFormModal" onclick="if(event.target===this)closeModal('productFormModal')">
   <div class="form-modal">
     <div class="form-modal-header">
-      <h3 id="formTitle">➕ Naya Product Add Karein</h3>
+      <h3 id="formTitle">➕ Add New Product</h3>
       <button class="modal-close-btn" onclick="closeModal('productFormModal')">✕</button>
     </div>
     <div class="form-modal-body">
       <form id="productForm" onsubmit="return false">
         <div class="form-grid">
           <div class="form-group full">
-            <label>Product Ki Image (Emoji)</label>
+            <label>Product Image (Emoji)</label>
             <div class="emoji-picker">
               <div class="emoji-preview" id="emojiPreview">👗</div>
               <div class="emoji-grid" id="emojiGrid"></div>
             </div>
           </div>
-          <div class="form-group full"><label>Product Ka Naam *</label><input type="text" id="fName" placeholder="Jaise: Banarasi Silk Saree" /></div>
+          <div class="form-group full"><label>Product Name *</label><input type="text" id="fName" placeholder="E.g. Banarasi Silk Saree" /></div>
           <div class="form-group"><label>Category *</label><select id="fCategory"></select></div>
           <div class="form-group"><label>Badge</label>
             <select id="fBadge">
-              <option value="">-- Koi nahi --</option>
+              <option value="">-- None --</option>
               <option value="new">🆕 New</option>
               <option value="sale">💰 Sale</option>
               <option value="hot">🔥 Hot</option>
@@ -580,13 +580,13 @@
           <div class="form-group"><label>Selling Price (₹) *</label><input type="number" id="fPrice" placeholder="2500" min="1" /></div>
           <div class="form-group"><label>Original Price (₹) — for discount show</label><input type="number" id="fOrigPrice" placeholder="3500 (optional)" /></div>
           <div class="form-group full"><label>Stock Quantity</label><input type="number" id="fStock" placeholder="20" min="0" /></div>
-          <div class="form-group full"><label>Description</label><textarea id="fDescription" placeholder="Product ki details likhein..."></textarea></div>
+          <div class="form-group full"><label>Description</label><textarea id="fDescription" placeholder="Write product details..."></textarea></div>
         </div>
       </form>
     </div>
     <div class="form-modal-footer">
       <button class="btn-cancel" onclick="closeModal('productFormModal')">Cancel</button>
-      <button class="btn-save" onclick="saveProduct()">💾 Save Karein</button>
+      <button class="btn-save" onclick="saveProduct()">💾 Save Product</button>
     </div>
   </div>
 </div>
@@ -603,10 +603,10 @@
   }
 
   function resetAllProducts() {
-    if (!confirm('Products reset ho jayenge?')) return;
+    if (!confirm('Products will be reset to defaults. Are you sure?')) return;
     products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
     save(); renderProductsTable(); renderDashboard();
-    showToast('Products reset ho gaye ✅', 'success');
+    showToast('Products have been reset ✅', 'success');
   }
 
   document.addEventListener('DOMContentLoaded', () => {
